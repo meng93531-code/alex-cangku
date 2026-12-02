@@ -1,0 +1,84 @@
+# ============================================================
+# 英诺克 AI 官网 —— 公开仓库忽略规则
+#
+# 原则：仓库只放「源码 + 模板 + 文档」。
+# 凡是有密钥、有客户数据、有构建产物、有本机环境痕迹的，一律不进库。
+# ============================================================
+
+# ---------- 依赖 ----------
+node_modules/
+**/node_modules/
+.pnpm-store/
+
+# ---------- 环境变量与密钥（最高优先级）----------
+# 真实 .env 含 JWT_SECRET / ENCRYPTION_KEY / SMTP_PASS，绝不能入库
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ---------- 数据（SQLite、用户上传、运行备份）----------
+# 数据库含账号密码哈希、生成记录、加密后的厂商 API Key
+backend/storage/
+storage/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+_backups/
+*.restore
+
+# ---------- 构建产物 ----------
+# backend/public 是前端构建结果，且历史产物里残留过明文密码
+backend/public/
+yingnuoke-ai-site/dist/
+dist/
+dist-ssr/
+*.local
+
+# ---------- 日志与临时文件 ----------
+*.log
+logs/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+tmp/
+temp/
+
+# ---------- 编辑器与系统 ----------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+
+# ---------- 本机工具与平台标记 ----------
+.workbuddy/
+.mcp.json
+*.genie
+
+# ---------- 与本项目无关的目录 ----------
+_legacy-backend/
+m3e-canvas/
+poster-workbench/
+
+# ---------- 根目录业务资料（非代码，且在私有仓库更合适）----------
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.ppt
+*.pptx
+(1) AI 企业官网设计方案.md
+t2.json
+tr.json
+newline.txt
+
+# 前端本地预览产物（打包后的临时文件）
+yingnuoke-ai-site/preview/

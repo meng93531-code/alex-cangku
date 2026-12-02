@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# 配置文件与运行数据：含密钥与客户数据，只在本机/线上保留，不进 Git
+# （线上发布是整目录上传，不依赖 Git，忽略它们不影响部署）
+.env
+.env.*
+!.env.example
+storage/
+
+# 本地调试留下的响应体（login.json 含真实 JWT）
+gen*.json
+login.json
+overview.json
+
+# Logs
+logs/
+*.log
