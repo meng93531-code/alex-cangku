@@ -16,6 +16,7 @@
     "content:defaults": "tsx scripts/gen-site-defaults.ts",
     "sync:site": "node scripts/sync-site.mjs",
     "db:checkpoint": "node scripts/checkpoint-db.mjs",
+    "smoke": "node scripts/smoke.mjs",
     "test:site": "node scripts/test-site.mjs"
   },
   "dependencies": {
