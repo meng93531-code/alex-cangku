@@ -28,11 +28,27 @@ export function accessCookieTtl(): number {
 }
 
 /**
+ * 是否给 Cookie 加 Secure 属性
+ *
+ * 默认：production 下加 Secure（只走 https）。
+ * 但纯 HTTP 部署（例如上线初期直接用公网 IP 访问）必须显式关闭，
+ * 否则浏览器会直接丢弃这个 Cookie，表现为「注册成功但立刻又未登录」。
+ *
+ * 用 COOKIE_SECURE=false / true 覆盖；不设则按 NODE_ENV 推断。
+ * 配好 https 之后请删掉该变量（或设为 true），让它回到默认的安全行为。
+ */
+function useSecureCookie(): boolean {
+  const flag = process.env.COOKIE_SECURE;
+  if (flag !== undefined) return flag === 'true' || flag === '1';
+  return process.env.NODE_ENV === 'production';
+}
+
+/**
  * 写会话 Cookie
  *
  * HttpOnly：前端脚本读不到，降低 XSS 窃取风险
  * SameSite=Lax：同站请求自动携带，跨站表单提交不带（够用的 CSRF 防护）
- * Secure：https 下才发送
+ * Secure：https 下才发送，可由 COOKIE_SECURE 覆盖
  */
 export function setAccessCookie(reply: FastifyReply, token: string): void {
   const parts = [
@@ -42,13 +58,13 @@ export function setAccessCookie(reply: FastifyReply, token: string): void {
     'SameSite=Lax',
     `Max-Age=${accessCookieTtl()}`,
   ];
-  if (process.env.NODE_ENV === 'production') parts.push('Secure');
+  if (useSecureCookie()) parts.push('Secure');
   reply.header('set-cookie', parts.join('; '));
 }
 
 export function clearAccessCookie(reply: FastifyReply): void {
   const parts = [`${ACCESS_COOKIE}=`, 'Path=/', 'HttpOnly', 'SameSite=Lax', 'Max-Age=0'];
-  if (process.env.NODE_ENV === 'production') parts.push('Secure');
+  if (useSecureCookie()) parts.push('Secure');
   reply.header('set-cookie', parts.join('; '));
 }
 
